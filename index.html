@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="마음을 담아 한 장의 새해 연하장을 만들어 보세요.">
+  <title>새해 한 장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/earlyaccess/kopubbatang.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <section id="home" class="screen active" aria-label="메인 페이지">
+      <div class="poster-shell home-poster">
+        <img class="poster-image" src="assets/main-title.webp" alt="새해 한 장 — 레이스 봉투와 민트색 엽서">
+        <button id="start-button" class="mint-button home-button">모바일 연하장 쓰러가기</button>
+      </div>
+    </section>
+
+    <section id="design-screen" class="screen" aria-labelledby="design-heading">
+      <div class="page-wrap">
+        <header class="page-header">
+          <p class="eyebrow">A NEW YEAR LETTER</p>
+          <h1 id="design-heading">마음에 드는 한 장을 골라주세요.</h1>
+          <p class="subcopy">선택한 디자인 위에 나만의 새해 인사를 담아드릴게요.</p>
+        </header>
+        <div class="design-grid">
+          <article class="design-card">
+            <img src="assets/card-lace.png" alt="눈꽃과 레이스 장식의 흰색 편지지">
+            <div class="design-info"><div><h2>01. 레이스 편지지</h2><p>눈꽃이 내려앉은 빈티지 레이스</p></div><button class="outline-button choose-button" data-design="lace">이 디자인으로 쓰기</button></div>
+          </article>
+          <article class="design-card">
+            <img src="assets/card-envelope.png" alt="민트색 배경과 흰 말 실루엣, 빨간 봉인이 있는 편지지">
+            <div class="design-info"><div><h2>02. 블루 엔벨로프</h2><p>민트빛 겨울 엽서와 봉투</p></div><button class="outline-button choose-button" data-design="envelope">이 디자인으로 쓰기</button></div>
+          </article>
+        </div>
+        <button class="text-button" data-go="home">처음으로 돌아가기</button>
+      </div>
+    </section>
+
+    <section id="write-screen" class="screen" aria-labelledby="write-heading">
+      <div class="page-wrap narrow-wrap">
+        <header class="page-header">
+          <p class="eyebrow">YOUR LETTER</p>
+          <h1 id="write-heading">마음을 편지에 담아보세요.</h1>
+          <p class="subcopy">세 가지 내용을 작성하면 연하장이 완성돼요.</p>
+        </header>
+        <form id="letter-form" novalidate>
+          <label class="field-label" for="recipient">받는 사람</label>
+          <input id="recipient" name="recipient" maxlength="40" placeholder="예: 소중한 친구에게" autocomplete="off" required>
+          <label class="field-label" for="message">내용 <span class="field-hint">최대 1,500자</span></label>
+          <textarea id="message" name="message" maxlength="1500" rows="10" placeholder="새해에 전하고 싶은 마음을 적어주세요." required></textarea>
+          <div class="counter-row"><span>줄바꿈도 내용에 반영돼요.</span><output id="char-count">0 / 1,500자</output></div>
+          <label class="field-label sender-label" for="sender">보내는 사람</label>
+          <input id="sender" name="sender" maxlength="40" placeholder="예: 너를 아끼는 누구누구가" autocomplete="off" required>
+          <p id="form-error" class="form-error" role="alert"></p>
+          <button class="mint-button full-button" type="submit">연하장 만들기</button>
+        </form>
+        <button class="text-button" data-go="design-screen">디자인 다시 선택하기</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen" aria-labelledby="result-heading">
+      <div class="page-wrap result-wrap">
+        <header class="page-header">
+          <p class="eyebrow">MADE WITH LOVE</p>
+          <h1 id="result-heading">당신의 연하장이 완성됐어요.</h1>
+          <p class="subcopy">아래 이미지를 저장해 소중한 사람에게 전해보세요.</p>
+        </header>
+        <div class="result-image-frame"><canvas id="card-canvas" width="1080" height="1920" aria-label="완성된 연하장 미리보기"></canvas></div>
+        <div class="result-actions">
+          <button id="download-button" class="mint-button full-button">사진 저장하기 (JPG)</button>
+          <button id="restart-button" class="outline-button full-button">처음부터 다시 작성하기</button>
+        </div>
+        <p id="download-note" class="download-note" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">© 2026 Psyche All rights reserved.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -76,16 +76,9 @@
           <h1 id="result-heading">당신의 연하장이 완성됐어요.</h1>
           <p class="subcopy">아래 이미지를 저장해 소중한 사람에게 전해보세요.</p>
         </header>
-        <div class="result-image-frame"><canvas id="card-canvas" width="1080" height="1920" aria-label="완성된 연하장 미리보기"></canvas></div>
-        <div class="result-actions">
-          <button id="download-button" class="mint-button full-button">사진 저장하기 (JPG)</button>
-          <button id="restart-button" class="outline-button full-button">처음부터 다시 작성하기</button>
+        <div class="result-image-frame">
+          <canvas id="card-canvas" width="1080" height="1920" hidden></canvas>
+          <img id="card-preview" alt="완성된 연하장 미리보기">
         </div>
-        <p id="download-note" class="download-note" aria-live="polite"></p>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer">© 2026 Psyche All rights reserved.</footer>
-  <script src="app.js"></script>
-</body>
-</html>
+        <div class="result-actions">
+          <p

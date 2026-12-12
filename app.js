@@ -1,4 +1,11 @@
 const screens = [...document.querySelectorAll('.screen')];
+const startButton = document.getElementById('start-button');
+if (startButton) {
+  startButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    showScreen('design-screen');
+  });
+}
 const canvas = document.getElementById('card-canvas');
 const cardPreview = document.getElementById('card-preview');
 const ctx = canvas.getContext('2d');

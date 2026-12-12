@@ -30,11 +30,17 @@
         <div class="design-grid">
           <article class="design-card">
             <img src="assets/card-lace.png" alt="눈꽃과 레이스 장식의 흰색 편지지">
-            <div class="design-info"><div><h2>01. 레이스 편지지</h2><p>눈꽃이 내려앉은 빈티지 레이스</p></div><button class="outline-button choose-button" data-design="lace">이 디자인으로 쓰기</button></div>
+            <div class="design-info">
+              <div><h2>01. 레이스 편지지</h2></div>
+              <button class="outline-button choose-button" data-design="lace">이 디자인으로 쓰기</button>
+            </div>
           </article>
           <article class="design-card">
             <img src="assets/card-envelope.png" alt="민트색 배경과 흰 말 실루엣, 빨간 봉인이 있는 편지지">
-            <div class="design-info"><div><h2>02. 블루 엔벨로프</h2><p>민트빛 겨울 엽서와 봉투</p></div><button class="outline-button choose-button" data-design="envelope">이 디자인으로 쓰기</button></div>
+            <div class="design-info">
+              <div><h2>02. 블루 엔벨로프</h2></div>
+              <button class="outline-button choose-button" data-design="envelope">이 디자인으로 쓰기</button>
+            </div>
           </article>
         </div>
         <button class="text-button" data-go="home">처음으로 돌아가기</button>
@@ -51,9 +57,9 @@
         <form id="letter-form" novalidate>
           <label class="field-label" for="recipient">받는 사람</label>
           <input id="recipient" name="recipient" maxlength="40" placeholder="예: 소중한 친구에게" autocomplete="off" required>
-          <label class="field-label" for="message">내용 <span class="field-hint">최대 1,500자</span></label>
-          <textarea id="message" name="message" maxlength="1500" rows="10" placeholder="새해에 전하고 싶은 마음을 적어주세요." required></textarea>
-          <div class="counter-row"><span>줄바꿈도 내용에 반영돼요.</span><output id="char-count">0 / 1,500자</output></div>
+          <label class="field-label" for="message">내용 <span class="field-hint">최대 500자</span></label>
+          <textarea id="message" name="message" maxlength="500" rows="10" placeholder="새해에 전하고 싶은 마음을 적어주세요." required></textarea>
+          <div class="counter-row"><span>줄바꿈도 내용에 반영돼요.</span><output id="char-count">0 / 500자</output></div>
           <label class="field-label sender-label" for="sender">보내는 사람</label>
           <input id="sender" name="sender" maxlength="40" placeholder="예: 너를 아끼는 누구누구가" autocomplete="off" required>
           <p id="form-error" class="form-error" role="alert"></p>

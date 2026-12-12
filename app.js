@@ -1,6 +1,7 @@
 const screens = [...document.querySelectorAll('.screen')];
 const canvas = document.getElementById('card-canvas');
 const ctx = canvas.getContext('2d');
+const MAX_MESSAGE_LENGTH = 500;
 const assets = {
   lace: { src: 'assets/card-lace.png', recipient: {x:176,y:378}, body: {x:175,y:430,w:730,h:850}, sender: {x:900,y:1410}, font: 34 },
   envelope: { src: 'assets/card-envelope.png', recipient: {x:176,y:350}, body: {x:175,y:380,w:730,h:850}, sender: {x:900,y:1335}, font: 34 }
@@ -24,7 +25,9 @@ document.querySelectorAll('.choose-button').forEach(button => button.addEventLis
 
 const messageInput = document.getElementById('message');
 const charCount = document.getElementById('char-count');
-messageInput.addEventListener('input', () => { charCount.value = `${messageInput.value.length.toLocaleString('ko-KR')} / 1,500자`; });
+messageInput.addEventListener('input', () => {
+  charCount.value = `${messageInput.value.length.toLocaleString('ko-KR')} / ${MAX_MESSAGE_LENGTH.toLocaleString('ko-KR')}자`;
+});
 
 function splitLongText(text, fontSize, maxWidth){
   const paragraphs = text.replace(/\r/g,'').split('\n');
@@ -98,7 +101,7 @@ document.getElementById('letter-form').addEventListener('submit', async event=>{
   const sender = document.getElementById('sender').value.trim();
   const error = document.getElementById('form-error');
   if(!recipient || !message || !sender){ error.textContent='받는 사람, 내용, 보내는 사람을 모두 입력해 주세요.'; return; }
-  if(message.length>1500){ error.textContent='내용은 최대 1,500자까지 작성할 수 있어요.'; return; }
+  if(message.length > MAX_MESSAGE_LENGTH){ error.textContent=`내용은 최대 ${MAX_MESSAGE_LENGTH.toLocaleString('ko-KR')}자까지 작성할 수 있어요.`; return; }
   error.textContent='연하장을 만들고 있어요…';
   try{
     await drawCard({recipient,message,sender});
@@ -119,7 +122,7 @@ document.getElementById('download-button').addEventListener('click',()=>{
 
 document.getElementById('restart-button').addEventListener('click',()=>{
   document.getElementById('letter-form').reset();
-  charCount.value='0 / 1,500자';
+  charCount.value=`0 / ${MAX_MESSAGE_LENGTH.toLocaleString('ko-KR')}자`;
   document.getElementById('form-error').textContent='';
   document.getElementById('download-note').textContent='';
   currentCardUrl=null; cardReady=false; selectedDesign='lace';

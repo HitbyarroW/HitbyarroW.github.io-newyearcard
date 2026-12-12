@@ -1,14 +1,7 @@
 const screens = [...document.querySelectorAll('.screen')];
-const startButton = document.getElementById('start-button');
-if (startButton) {
-  startButton.addEventListener('click', (e) => {
-    e.preventDefault();
-    showScreen('design-screen');
-  });
-}
 const canvas = document.getElementById('card-canvas');
 const cardPreview = document.getElementById('card-preview');
-const ctx = canvas.getContext('2d');
+const ctx = canvas ? canvas.getContext('2d') : null;
 const MAX_MESSAGE_LENGTH = 500;
 
 const FONT_FAMILY = '"KoPub Batang", serif';
@@ -36,23 +29,31 @@ function showScreen(id) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-document.getElementById('start-button').addEventListener('click', () => showScreen('design-screen'));
+const startButton = document.getElementById('start-button');
+if (startButton) {
+  startButton.addEventListener('click', () => showScreen('design-screen'));
+}
+
 document.querySelectorAll('[data-go]').forEach(button => {
   button.addEventListener('click', () => showScreen(button.dataset.go));
 });
+
 document.querySelectorAll('.choose-button').forEach(button => {
   button.addEventListener('click', () => {
     selectedDesign = button.dataset.design;
-    document.getElementById('form-error').textContent = '';
+    const formError = document.getElementById('form-error');
+    if (formError) formError.textContent = '';
     showScreen('write-screen');
   });
 });
 
 const messageInput = document.getElementById('message');
 const charCount = document.getElementById('char-count');
-messageInput.addEventListener('input', () => {
-  charCount.value = `${messageInput.value.length.toLocaleString('ko-KR')} / ${MAX_MESSAGE_LENGTH.toLocaleString('ko-KR')}자`;
-});
+if (messageInput && charCount) {
+  messageInput.addEventListener('input', () => {
+    charCount.value = `${messageInput.value.length.toLocaleString('ko-KR')} / ${MAX_MESSAGE_LENGTH.toLocaleString('ko-KR')}자`;
+  });
+}
 
 function splitLongText(text, maxWidth) {
   const paragraphs = text.replace(/\r/g, '').split('\n');
@@ -65,7 +66,7 @@ function splitLongText(text, maxWidth) {
     let line = '';
     for (const char of paragraph) {
       const next = line + char;
-      if (line && ctx.measureText(next).width > maxWidth) {
+      if (line && ctx && ctx.measureText(next).width > maxWidth) {
         lines.push(line);
         line = char;
       } else {
@@ -102,6 +103,9 @@ function loadImage(src) {
 }
 
 async function drawCard({ recipient, message, sender }) {
+  if (!canvas || !ctx) {
+    throw new Error('캔버스를 초기화하지 못했어요.');
+  }
   const design = assets[selectedDesign];
   await ensureFontReady();
   const background = await loadImage(design.src);
@@ -112,12 +116,10 @@ async function drawCard({ recipient, message, sender }) {
   ctx.fillStyle = '#111111';
   ctx.textBaseline = 'alphabetic';
 
-  // 받는 사람
   ctx.textAlign = 'left';
   ctx.font = `500 ${design.recipient.size}px ${FONT_FAMILY}`;
   ctx.fillText(recipient, design.recipient.x, design.recipient.y, design.recipient.maxWidth);
 
-  // 본문
   const area = design.body;
   let chosenSize = area.font;
   let lines = [];
@@ -153,46 +155,54 @@ async function drawCard({ recipient, message, sender }) {
     y += lineHeight;
   }
 
-  // 보내는 사람
   ctx.textAlign = 'right';
   ctx.font = `500 ${design.sender.size}px ${FONT_FAMILY}`;
   ctx.fillText(sender, design.sender.x, design.sender.y, design.sender.maxWidth);
 
-  // <img> 태그에 dataURL을 넣어 모바일에서 꾹 눌러 갤러리 저장이 되도록 설정
-  cardPreview.src = canvas.toDataURL('image/jpeg', 0.94);
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+  if (cardPreview) {
+    cardPreview.src = dataUrl;
+  }
 }
 
-document.getElementById('letter-form').addEventListener('submit', async event => {
-  event.preventDefault();
-  const recipient = document.getElementById('recipient').value.trim();
-  const message = messageInput.value.trim();
-  const sender = document.getElementById('sender').value.trim();
-  const error = document.getElementById('form-error');
+const letterForm = document.getElementById('letter-form');
+if (letterForm) {
+  letterForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    const recipient = document.getElementById('recipient').value.trim();
+    const message = messageInput ? messageInput.value.trim() : '';
+    const sender = document.getElementById('sender').value.trim();
+    const error = document.getElementById('form-error');
 
-  if (!recipient || !message || !sender) {
-    error.textContent = '받는 사람, 내용, 보내는 사람을 모두 입력해 주세요.';
-    return;
-  }
-  if (message.length > MAX_MESSAGE_LENGTH) {
-    error.textContent = `내용은 최대 ${MAX_MESSAGE_LENGTH.toLocaleString('ko-KR')}자까지 작성할 수 있어요.`;
-    return;
-  }
+    if (!recipient || !message || !sender) {
+      if (error) error.textContent = '받는 사람, 내용, 보내는 사람을 모두 입력해 주세요.';
+      return;
+    }
+    if (message.length > MAX_MESSAGE_LENGTH) {
+      if (error) error.textContent = `내용은 최대 ${MAX_MESSAGE_LENGTH.toLocaleString('ko-KR')}자까지 작성할 수 있어요.`;
+      return;
+    }
 
-  error.textContent = '연하장을 만들고 있어요…';
-  try {
-    await drawCard({ recipient, message, sender });
-    error.textContent = '';
-    showScreen('result-screen');
-  } catch (err) {
-    error.textContent = err.message || '이미지를 만드는 중 문제가 생겼어요.';
-  }
-});
+    if (error) error.textContent = '연하장을 만들고 있어요…';
+    try {
+      await drawCard({ recipient, message, sender });
+      if (error) error.textContent = '';
+      showScreen('result-screen');
+    } catch (err) {
+      if (error) error.textContent = err.message || '이미지를 만드는 중 문제가 생겼어요.';
+    }
+  });
+}
 
-document.getElementById('restart-button').addEventListener('click', () => {
-  document.getElementById('letter-form').reset();
-  charCount.value = `0 / ${MAX_MESSAGE_LENGTH.toLocaleString('ko-KR')}자`;
-  document.getElementById('form-error').textContent = '';
-  cardPreview.removeAttribute('src');
-  selectedDesign = 'lace';
-  showScreen('home');
-});
+const restartButton = document.getElementById('restart-button');
+if (restartButton) {
+  restartButton.addEventListener('click', () => {
+    if (letterForm) letterForm.reset();
+    if (charCount) charCount.value = `0 / ${MAX_MESSAGE_LENGTH.toLocaleString('ko-KR')}자`;
+    const error = document.getElementById('form-error');
+    if (error) error.textContent = '';
+    if (cardPreview) cardPreview.removeAttribute('src');
+    selectedDesign = 'lace';
+    showScreen('home');
+  });
+}

@@ -4,21 +4,21 @@ const cardPreview = document.getElementById('card-preview');
 const ctx = canvas.getContext('2d');
 const MAX_MESSAGE_LENGTH = 500;
 
-const FONT_FAMILY = '"KoPub Batang", serif';
-const FONT_LOAD_SPEC = '500 34px "KoPub Batang"';
+const FONT_FAMILY = '"Gowun Batang", serif';
+const FONT_LOAD_SPEC = '400 34px "Gowun Batang"';
 
 const assets = {
   lace: {
     src: 'assets/card-lace.png',
-    recipient: { x: 176, y: 378, size: 38, maxWidth: 420 },
-    body: { x: 175, y: 430, w: 730, h: 850, font: 34 },
-    sender: { x: 900, y: 1410, size: 38, maxWidth: 420 }
+    recipient: { x: 176, y: 372, size: 38, maxWidth: 420 },
+    body: { x: 175, y: 433, w: 730, h: 850, font: 34 },
+    sender: { x: 900, y: 1418, size: 38, maxWidth: 420 }
   },
   envelope: {
     src: 'assets/card-envelope.png',
-    recipient: { x: 176, y: 350, size: 38, maxWidth: 420 },
-    body: { x: 175, y: 380, w: 730, h: 850, font: 34 },
-    sender: { x: 900, y: 1335, size: 38, maxWidth: 420 }
+    recipient: { x: 176, y: 344, size: 38, maxWidth: 420 },
+    body: { x: 175, y: 383, w: 730, h: 850, font: 34 },
+    sender: { x: 900, y: 1341, size: 38, maxWidth: 420 }
   }
 };
 
@@ -76,7 +76,7 @@ async function ensureFontReady() {
       await Promise.race([
         Promise.all([
           document.fonts.load(FONT_LOAD_SPEC),
-          document.fonts.load(`500 38px ${FONT_FAMILY}`)
+          document.fonts.load(`400 38px ${FONT_FAMILY}`)
         ]),
         new Promise(resolve => setTimeout(resolve, 2500))
       ]);
@@ -107,7 +107,7 @@ async function drawCard({ recipient, message, sender }) {
 
   // 받는 사람
   ctx.textAlign = 'left';
-  ctx.font = `500 ${design.recipient.size}px ${FONT_FAMILY}`;
+  ctx.font = `400 ${design.recipient.size}px ${FONT_FAMILY}`;
   ctx.fillText(recipient, design.recipient.x, design.recipient.y, design.recipient.maxWidth);
 
   // 본문
@@ -117,7 +117,7 @@ async function drawCard({ recipient, message, sender }) {
   let lineHeight = 0;
 
   for (let size = area.font; size >= 14; size -= 1) {
-    ctx.font = `500 ${size}px ${FONT_FAMILY}`;
+    ctx.font = `400 ${size}px ${FONT_FAMILY}`;
     const candidate = splitLongText(message, area.w);
     const leading = size * 1.62;
     if (candidate.length * leading <= area.h) {
@@ -130,12 +130,12 @@ async function drawCard({ recipient, message, sender }) {
 
   if (!lines.length) {
     chosenSize = 14;
-    ctx.font = `500 ${chosenSize}px ${FONT_FAMILY}`;
+    ctx.font = `400 ${chosenSize}px ${FONT_FAMILY}`;
     lines = splitLongText(message, area.w);
     lineHeight = chosenSize * 1.5;
   }
 
-  ctx.font = `500 ${chosenSize}px ${FONT_FAMILY}`;
+  ctx.font = `400 ${chosenSize}px ${FONT_FAMILY}`;
   ctx.textAlign = 'center';
   const totalHeight = lines.length * lineHeight;
   let y = area.y + Math.max(0, (area.h - totalHeight) / 2) + chosenSize;
@@ -148,10 +148,9 @@ async function drawCard({ recipient, message, sender }) {
 
   // 보내는 사람
   ctx.textAlign = 'right';
-  ctx.font = `500 ${design.sender.size}px ${FONT_FAMILY}`;
+  ctx.font = `400 ${design.sender.size}px ${FONT_FAMILY}`;
   ctx.fillText(sender, design.sender.x, design.sender.y, design.sender.maxWidth);
 
-  // <img> 태그에 dataURL을 넣어 모바일에서 꾹 눌러 갤러리 저장이 되도록 설정
   cardPreview.src = canvas.toDataURL('image/jpeg', 0.94);
 }
 

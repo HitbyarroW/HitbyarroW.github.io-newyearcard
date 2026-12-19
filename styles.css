@@ -85,7 +85,7 @@ textarea:focus-visible {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  width: 62%;
+  width: 68%;
   top: 84%;
   bottom: auto;
   min-height: 44px;

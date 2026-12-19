@@ -11,13 +11,13 @@ const assets = {
   lace: {
     src: 'assets/card-lace.png',
     recipient: { x: 176, y: 372, size: 38, maxWidth: 420 },
-    body: { x: 175, y: 433, w: 730, h: 850, font: 36 },
+    body: { x: 175, y: 460, w: 730, h: 850, font: 36 },
     sender: { x: 900, y: 1580, size: 38, maxWidth: 420 }
   },
   envelope: {
     src: 'assets/card-envelope.png',
     recipient: { x: 176, y: 310, size: 38, maxWidth: 420 },
-    body: { x: 175, y: 383, w: 730, h: 850, font: 36 },
+    body: { x: 175, y: 420, w: 730, h: 850, font: 36 },
     sender: { x: 900, y: 1480, size: 38, maxWidth: 420 }
   }
 };

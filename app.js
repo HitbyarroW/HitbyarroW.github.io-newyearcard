@@ -4,8 +4,8 @@ const cardPreview = document.getElementById('card-preview');
 const ctx = canvas.getContext('2d');
 const MAX_MESSAGE_LENGTH = 500;
 
-const FONT_FAMILY = '"Gowun Batang", serif';
-const FONT_LOAD_SPEC = '400 34px "Gowun Batang"';
+const FONT_FAMILY = '"Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
+const FONT_LOAD_SPEC = '400 34px "Pretendard"';
 
 const assets = {
   lace: {
@@ -70,33 +70,45 @@ function splitLongText(text, maxWidth) {
   return lines;
 }
 
-async function ensureFontReady() {
+async function ensureFontReady(text = '') {
   try {
     if (document.fonts && document.fonts.load) {
+      const uniqueChars = [...new Set(text.replace(/\s/g, ''))].join('') || '가나다';
       await Promise.race([
         Promise.all([
-          document.fonts.load(FONT_LOAD_SPEC),
-          document.fonts.load(`400 38px ${FONT_FAMILY}`)
+          document.fonts.load(FONT_LOAD_SPEC, uniqueChars),
+          document.fonts.load(`400 38px "Pretendard"`, uniqueChars)
         ]),
-        new Promise(resolve => setTimeout(resolve, 2500))
+        new Promise(resolve => setTimeout(resolve, 4000))
       ]);
       await document.fonts.ready;
     }
   } catch (_) {}
 }
 
-function loadImage(src) {
+function loadImage(src, timeoutMs = 8000) {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`배경 이미지를 불러오지 못했어요. (${src})`));
+    const timer = setTimeout(() => {
+      img.src = '';
+      reject(new Error(`배경 이미지 로딩 시간이 초과됐어요. (${src})`));
+    }, timeoutMs);
+
+    img.onload = () => {
+      clearTimeout(timer);
+      resolve(img);
+    };
+    img.onerror = () => {
+      clearTimeout(timer);
+      reject(new Error(`배경 이미지를 불러오지 못했어요. (${src})`));
+    };
     img.src = src;
   });
 }
 
 async function drawCard({ recipient, message, sender }) {
   const design = assets[selectedDesign];
-  await ensureFontReady();
+  await ensureFontReady(`${recipient}${message}${sender}`);
   const background = await loadImage(design.src);
 
   ctx.clearRect(0, 0, 1080, 1920);
@@ -171,12 +183,18 @@ document.getElementById('letter-form').addEventListener('submit', async event =>
   }
 
   error.textContent = '연하장을 만들고 있어요…';
+  const submitBtn = event.submitter || event.target.querySelector('button[type="submit"]');
+  if (submitBtn) submitBtn.disabled = true;
+
   try {
     await drawCard({ recipient, message, sender });
     error.textContent = '';
     showScreen('result-screen');
   } catch (err) {
-    error.textContent = err.message || '이미지를 만드는 중 문제가 생겼어요.';
+    console.error(err);
+    error.textContent = err?.message || '이미지를 만드는 중 문제가 생겼어요.';
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
   }
 });
 

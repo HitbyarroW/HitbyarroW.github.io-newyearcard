@@ -131,7 +131,7 @@ async function drawCard({ recipient, message, sender }) {
   for (let size = area.font; size >= 14; size -= 1) {
     ctx.font = `400 ${size}px ${FONT_FAMILY}`;
     const candidate = splitLongText(message, area.w);
-    const leading = size * 1.62;
+    const leading = size * 1.75;
     if (candidate.length * leading <= area.h) {
       chosenSize = size;
       lines = candidate;

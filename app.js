@@ -2,7 +2,7 @@ const screens = [...document.querySelectorAll('.screen')];
 const canvas = document.getElementById('card-canvas');
 const cardPreview = document.getElementById('card-preview');
 const ctx = canvas.getContext('2d');
-const MAX_MESSAGE_LENGTH = 500;
+const MAX_MESSAGE_LENGTH = 300;
 
 const FONT_FAMILY = '"Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
 const FONT_LOAD_SPEC = '400 34px "Pretendard"';
@@ -11,13 +11,13 @@ const assets = {
   lace: {
     src: 'assets/card-lace.png',
     recipient: { x: 176, y: 372, size: 38, maxWidth: 420 },
-    body: { x: 175, y: 480, w: 730, h: 850, font: 36 },
+    body: { x: 175, y: 500, w: 730, h: 850, font: 36 },
     sender: { x: 900, y: 1580, size: 38, maxWidth: 420 }
   },
   envelope: {
     src: 'assets/card-envelope.png',
     recipient: { x: 176, y: 310, size: 38, maxWidth: 420 },
-    body: { x: 175, y: 440, w: 730, h: 850, font: 36 },
+    body: { x: 175, y: 460, w: 730, h: 850, font: 36 },
     sender: { x: 900, y: 1480, size: 38, maxWidth: 420 }
   }
 };
